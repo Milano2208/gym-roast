@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym Roast: your Hevy workouts, roasted</title>
+  <meta name="description" content="Connect Hevy and get a roast of your training, a dating profile made from your workouts, and excuses for every week you skipped. Share the card with your gym friends.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <strong class="brand">Gym Roast <span class="for">for Hevy</span></strong>
+      <span class="who" id="who" hidden></span>
+      <a class="link" id="logout" href="/api/logout" hidden>Disconnect</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="landing">
+      <h1>Your workouts, roasted.</h1>
+      <p class="lead">Connect Hevy and get three things made from your real training: a roast, a dating profile and an excuse for every week you skipped.</p>
+      <div class="actions">
+        <a class="btn primary" href="/api/login">Connect Hevy</a>
+        <button class="btn" id="demo" type="button">Try with sample data</button>
+      </div>
+      <p class="msg" id="error" role="alert" hidden></p>
+      <ul class="points">
+        <li><strong>Roast:</strong> pick mild, medium or spicy. Based on facts in your data, never made up.</li>
+        <li><strong>Dating profile:</strong> your lifts as hobbies, your skipped days as red flags.</li>
+        <li><strong>Excuses:</strong> one for each week you missed, plus a fresh one for tomorrow.</li>
+        <li><strong>Share card:</strong> a picture of your roast to send to your gym friends.</li>
+      </ul>
+      <p class="small">Private by design: we only read your workouts (weights, reps, dates). Notes, photos and body measurements are never used, nothing is stored on our server and no AI is involved.</p>
+    </section>
+
+    <section id="loading" hidden><p class="lead" role="status">Heating up the grill...</p></section>
+
+    <section id="dash" hidden>
+      <div class="banner demo" id="demoBanner" hidden>You are looking at sample data. <a href="/api/login">Connect Hevy</a> to get your own roast.</div>
+      <div class="tabs" role="tablist">
+        <button class="tab on" role="tab" data-tab="roast" aria-selected="true">Roast</button>
+        <button class="tab" role="tab" data-tab="dating" aria-selected="false">Dating profile</button>
+        <button class="tab" role="tab" data-tab="excuses" aria-selected="false">Excuses</button>
+      </div>
+
+      <div id="p-roast" class="panel">
+        <div class="heat">
+          <div><span class="num" id="heatNum"></span><span class="lbl"> / 100 roast heat</span></div>
+          <div class="heatbar"><div id="heatFill"></div></div>
+          <div class="lbl" id="heatLabel"></div>
+        </div>
+        <div class="levels" role="group" aria-label="Roast level">
+          <button class="lvl" data-level="mild">Mild</button>
+          <button class="lvl on" data-level="medium">Medium</button>
+          <button class="lvl" data-level="spicy">Spicy</button>
+        </div>
+        <div id="roasts"></div>
+        <p class="msg" id="noRoast" hidden>Not enough workouts to roast yet. Log a few more sessions and come back hungry.</p>
+        <div class="respect" id="respect"></div>
+        <div class="actions">
+          <button class="btn primary" id="share" type="button">Share my roast</button>
+          <button class="btn" id="download" type="button">Download card</button>
+        </div>
+        <p class="small" id="fun"></p>
+      </div>
+
+      <div id="p-dating" class="panel" hidden></div>
+      <div id="p-excuses" class="panel" hidden></div>
+    </section>
+  </main>
+
+  <footer class="wrap small">Unofficial project built on the Hevy API for Hevy Labs. Not affiliated with Hevy. <a href="/privacy.html">Privacy policy</a></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

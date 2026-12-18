@@ -1,0 +1,11 @@
+{
+  "name": "gym-roast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gym Roast for Hevy: a roast, a dating profile and excuses made from your workouts.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "license": "MIT"
+}
