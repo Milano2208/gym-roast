@@ -91,7 +91,7 @@
     bg.addColorStop(0, '#2a0f0a'); bg.addColorStop(1, '#0d0d0f');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.fillStyle = '#ff6a3d'; g.font = '700 92px system-ui, sans-serif'; g.textBaseline = 'top';
-    g.fillText('GYM ROAST', 70, 70);
+    g.fillText('GYM GRILL', 70, 70);
     g.fillStyle = '#ffffff'; g.font = '600 40px system-ui, sans-serif';
     g.fillText(`Heat ${data.heat}/100 · ${data.heatLabel}`, 70, 185);
     g.fillStyle = '#3a2a26'; g.fillRect(70, 250, W - 140, 22);
@@ -125,12 +125,12 @@
   }
   async function download() {
     const blob = await cardBlob();
-    const a = h('a', { href: URL.createObjectURL(blob), download: 'gym-roast.png' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: 'gym-grill.png' });
     document.body.append(a); a.click(); a.remove();
   }
   async function share() {
     const blob = await cardBlob();
-    const file = new File([blob], 'gym-roast.png', { type: 'image/png' });
+    const file = new File([blob], 'gym-grill.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text: 'My workouts, roasted. Try yours:', url: location.origin }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }

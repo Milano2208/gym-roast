@@ -1,4 +1,4 @@
-# Gym Roast for Hevy
+# Gym Grill for Hevy
 
 Connect Hevy and get a roast of your training (mild, medium or spicy), a dating profile made from your workouts, and an excuse for every week you skipped. Includes a shareable picture card. Built for Hevy Labs (category: Funniest idea).
 
